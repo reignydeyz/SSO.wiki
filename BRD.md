@@ -32,3 +32,11 @@ Here’s how the process looks like:
 **Step 6**: The token received by the app is validated based on the trust relationship established during the initial configuration between the app and SSO.
 
 **Step 7**: The user gets access to the app.
+
+# Screens
+
+![alt text](assets/SCREEN01.jpg "Screen 01")
+![alt text](assets/SCREEN02.jpg "Screen 02")
+![alt text](assets/SCREEN03.jpg "Screen 03")
+![alt text](assets/SCREEN04.jpg "Screen 04")
+![alt text](assets/SCREEN05.jpg "Screen 05")
