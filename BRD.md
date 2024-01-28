@@ -10,7 +10,7 @@
 - Administrator
 
 ### App
-- The **application** created by the **Admininistrator**
+- The **application** created by the **Administrator**
 - The client that will be using the SSO
 
 # Workflow
