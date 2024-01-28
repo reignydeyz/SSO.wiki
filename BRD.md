@@ -2,7 +2,7 @@
 
 ![alt text](assets/USECASE.jpg "Use case")
 
-### Root user
+### Root app
 - System-generated application named `root` and **should be untouched**
 - The application wherein assigned users will become **Administrator**
 
