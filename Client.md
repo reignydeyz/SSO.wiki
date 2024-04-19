@@ -51,3 +51,34 @@ Here's an example of what a decoded token looks like...
 ```
 
 - `iss` (issuer) and `aud` (audience) is set by the name of the applicaion.
+
+## Client authentication
+
+In Single Sign-On (SSO) systems utilizing JSON Web Tokens (JWTs), it's imperative to ensure consistency across certain JWT parameters between the Identity Provider (IdP) and the Service Provider (SP). This alignment guarantees seamless and secure authentication processes.
+
+### Key Parameters:
+
+- **Issuer (iss)**:
+  - The `iss` claim within the JWT specifies the entity that issued the token, i.e., the IdP.
+It serves as a digital signature indicating the source of authentication.
+The SP must validate that the "iss" claim matches the expected IdP to ensure the authenticity of the JWT.
+
+- **Audience (aud)**:
+  - The `aud` claim defines the intended recipient(s) of the JWT, typically the SP.
+It ensures that the token is only accepted by authorized parties.
+The SP should verify that the "aud" claim matches its own identifier to prevent unauthorized token usage.
+
+- **Issuer Signing Key(IssuerSigningKey)**:
+  - The cryptographic key utilized by the IdP to sign JWTs.
+It ensures the integrity and authenticity of the token.
+The SP must possess the corresponding `IssuerSigningKey` to verify the signature of incoming JWTs.  
+    
+    
+  - In the architecture of Single Sign-On (SSO) systems, the `IssuerSigningKey`, often represented as a **PEM** file, holds significant importance as it enables the verification of JSON Web Tokens (JWTs) issued by the Identity Provider (IdP). When the **PEM file** is located in the **root folder** of the **SSO system**, it streamlines the process of accessing and managing the cryptographic key.
+
+### Recommendations for Client
+- Verify that the `iss` claim matches the expected IdP identifier.
+- Ensure that the `aud` claim corresponds to the SP's identifier.
+- Obtain and securely manage the **PEM** file containing the `IssuerSigningKey` for signature verification. This is crucial for authentication.
+
+For more info, please visit this [link](https://devblogs.microsoft.com/dotnet/jwt-validation-and-authorization-in-asp-net-core/).
