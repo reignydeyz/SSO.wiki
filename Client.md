@@ -82,3 +82,9 @@ The SP must possess the corresponding `IssuerSigningKey` to verify the signature
 - Obtain and securely manage the **PEM** file containing the `IssuerSigningKey` for signature verification. This is crucial for authentication.
 
 For more info, please visit this [link](https://devblogs.microsoft.com/dotnet/jwt-validation-and-authorization-in-asp-net-core/).
+
+## Signing-out
+
+To perform logout request, app needs to navigate to... `{URL}/logout?applicationid={APPID}&callbackUrl={CALLBACKURL}`
+
+This will ensure **cookies** are removed and client will be navigated to app's log-in screen.
