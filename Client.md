@@ -25,7 +25,26 @@ For example, if the callbackUrl is https://example.com/callback, the redirect UR
 https://example.com/callback?token=abc123xyz
 ```
 
-This URL would then be handled by the application to extract the token and store it securely for the user session. This token can then be used to authenticate future requests made by the user.
+**Note: The token returned in this URL is not the `accessToken`; it is a temporary `requestToken`. This `requestToken` will later be used to obtain the `accessToken`.
+
+To do this, the client must send a separate request to the endpoint:
+
+```
+{URL}/api/sso/token?requestToken=${REQUESTTOKEN}
+```
+
+This request exchanges the `requestToken` for the `accessToken`, which is then used to authenticate future requests made by the user.
+
+The response from this request will look like this:
+
+```json
+{
+  "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "access_token": "string",
+  "expires": "2025-02-23T08:50:15.850Z",
+  "token_type": "string"
+}
+```
 
 ## Token decoding
 
@@ -50,7 +69,7 @@ Here's an example of what a decoded token looks like...
 }
 ```
 
-- `iss` (issuer) and `aud` (audience) is set by the name of the applicaion.
+- `iss` (issuer) and `aud` (audience) is set by the name of the application.
 
 ## Client authentication
 
@@ -74,12 +93,15 @@ It ensures the integrity and authenticity of the token.
 The SP must possess the corresponding `IssuerSigningKey` to verify the signature of incoming JWTs.  
     
     
-  - In the architecture of Single Sign-On (SSO) systems, the `IssuerSigningKey`, often represented as a **PEM** file, holds significant importance as it enables the verification of JSON Web Tokens (JWTs) issued by the Identity Provider (IdP). When the **PEM file** is located in the **root folder** of the **SSO system**, it streamlines the process of accessing and managing the cryptographic key.
+  - In the architecture of Single Sign-On (SSO) systems, the `IssuerSigningKey`, often represented as a **PEM** file, plays a crucial role in verifying JSON Web Tokens (JWTs) issued by the Identity Provider (IdP). The **PEM file** contains the public key that the client must use to validate the JWT's authenticity.
+
+  - When the **PEM file** (typically named `public_key.pem`) is located in the **root folder** of the **SSO system**, it simplifies the process of accessing and managing the cryptographic key. This setup allows clients to retrieve the public key efficiently for use in validating the JWTs received from the IdP.
 
 ### Recommendations for Client
 - Verify that the `iss` claim matches the expected IdP identifier.
 - Ensure that the `aud` claim corresponds to the SP's identifier.
 - Obtain and securely manage the **PEM** file containing the `IssuerSigningKey` for signature verification. This is crucial for authentication.
+- Encryption used: The encryption method used for the `IssuerSigningKey` is **RSA**, which ensures a high level of security for the token verification process.
 
 For more info, please visit this [link](https://devblogs.microsoft.com/dotnet/jwt-validation-and-authorization-in-asp-net-core/).
 
